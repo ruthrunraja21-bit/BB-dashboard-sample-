@@ -22,21 +22,120 @@ aside{background:#1a2b47;color:#f5f8ff;padding:15px 19px;border-radius:14px}asid
 @keyframes rise{from{scale:1 0}}@keyframes trace{from{stroke-dashoffset:1}}
 .breakdown .bar{background:var(--tone,#188764);height:13px;border-radius:8px}.breakdown:hover{transform:translateX(3px)}
 .ring{display:block;width:150px;margin:10px auto}.slice{cursor:pointer;transition:stroke-width .2s}.slice:hover,.slice:focus{stroke-width:19;outline:none}
-body.dark{background:#0d1627;color:#edf4ff;color-scheme:dark}.dark :is(article,.filters,dialog,dialog section,select,input,button:not(nav button,.point,.col,.chosen)){background:#1c2b43;color:#edf4ff;border-color:#374960}.dark :is(small,p,label,th,footer,.col span){color:#becde0}.dark .track{background:#384865}.dark :is(td,th){border-color:#344661}.dark .breakdown:hover,.dark .tools button:hover{background:#324a69}.dark .chosen{background:#bafb81;color:#14263c}.dark .plot{background:none}
+body.dark{background:#0d1627;color:#edf4ff;color-scheme:dark}.dark :is(article,.filters,dialog,dialog section,select,input,button:not(nav button,.point,.col,.chosen,.item,.tick,.cta,.play)){background:#1c2b43;color:#edf4ff;border-color:#374960}.dark :is(small,p,label,th,footer,.col span){color:#becde0}.dark .track{background:#384865}.dark :is(td,th){border-color:#344661}.dark .breakdown:hover,.dark .tools button:hover{background:#324a69}.dark .chosen{background:#bafb81;color:#14263c}.dark .plot{background:none}
 @media(max-width:850px){.kpis article.kpi{padding:11px;font-size:13px}.kpi small{font-size:11px}.kpi svg{height:25px}h1{font-size:27px}#mode{position:absolute;top:10px;right:5%}.point small{font-size:10px}.tools{margin-top:5px}main .filters{padding:12px}.chart{height:158px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.dark .kpis article.kpi{color:#17243a}.dark .kpis article.kpi small{color:#425168}.dark .chart{--accent:#98e4ca!important}.dark nav button:hover{color:#17243a}.dark .point small{color:#edf4ff}</style>
-<header><nav><strong><i>big</i>basket &nbsp; <small style="color:white;letter-spacing:1px">INSIGHTS</small></strong><button id=tn onclick="view(0)">Tamil Nadu orders</button><button id=india onclick="view(1)">India financials</button><button id=mode aria-label="Toggle dark mode" onclick="theme(true)"></button></nav></header>
+.dark .kpis article.kpi{color:#17243a}.dark .kpis article.kpi small{color:#425168}.dark .chart{--accent:#98e4ca!important}.dark nav button:hover{color:#17243a}.dark .point small{color:#edf4ff}body.atlas{background:#fbf5e7;color:#142f29}
+.atlas header{background:#133e35}.atlas main{padding-top:18px}.atlas #foot{font-size:12px}
+#market{--forest:#113c32;--lime:#d5fd69;--paper:#fffcf0;--black:#15392e;font-family:Arial,sans-serif}
+#market .poster{background:#b7e4da;border:2px solid var(--forest);border-radius:25px;overflow:hidden;display:grid;grid-template-columns:57% 43%;box-shadow:0 5px var(--forest)}
+#market .sea{position:relative;background:radial-gradient(#27998b45 1px,transparent 1px) 0 0/15px 15px;display:grid;align-items:center;padding:8px}
+#market svg{display:block;width:100%;max-height:550px}
+#market .mapTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 20px}
+#market h1{margin:0;font:italic bold clamp(34px,4.5vw,68px)/1 Georgia;letter-spacing:-.055em}
+#market h1 span{color:#c14729}
+#market .stamp{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:#ffd259;color:#173830;border:1.5px solid;border-radius:5px;padding:9px;transform:rotate(3deg);text-align:center}
+#market .pin{cursor:pointer;outline:none}
+.pin circle,.pin rect{transition:all .35s}
+.pin:hover rect,.pin:focus rect{fill:#ffda69;stroke-width:3}
+#market .counter{background:#ff825a;padding:25px 9%;border-left:2px solid var(--forest);display:grid;align-items:center;background-image:repeating-linear-gradient(90deg,#ffffff12 0 25px,transparent 25px 50px)}
+#market .ticket{color:var(--black);background:var(--paper);padding:22px;position:relative;box-shadow:5px 7px #963d2966;transform:rotate(1deg);font:14px monospace}
+.ticket:after,.ticket:before{position:absolute;left:0;width:100%;height:9px;content:'';background:linear-gradient(135deg,var(--paper) 6px,transparent 6px) 0 0/12px 12px,linear-gradient(-135deg,var(--paper) 6px,transparent 6px) 0 0/12px 12px;top:100%}
+.ticket:before{top:auto;bottom:100%;transform:rotate(180deg)}
+#market .ticket h2{font:bold 30px Georgia;text-align:center;margin:6px 0;letter-spacing:-1px}
+#market .label{font:bold 11px monospace;letter-spacing:1px;text-align:center;text-transform:uppercase}
+#market .bill{border-block:2px dashed #264b3e75;margin:15px 0;padding:7px 0}
+#market .item{font:inherit;background:transparent;color:var(--black);border:none;display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 3px;position:relative;isolation:isolate;border-radius:0}
+#market .item:before{content:'';z-index:-1;position:absolute;inset:3px auto 3px 0;width:var(--w);background:#ccebc6;transition:width .45s}
+#market .item:hover{background:#ffe095;transform:translateX(4px)}
+#market .total{font:bold 24px monospace;letter-spacing:-1px}
+#market .cta,#market .play{background:var(--forest);color:#fff;border:0;font-weight:bold;border-radius:12px}
+#market .cta{width:100%;margin-top:14px;padding:14px}
+#market .cta:hover,#market .play:hover{background:#235a44;transform:translateY(-2px)}
+#market .rail{grid-column:1/-1;display:flex;align-items:center;background:var(--paper);padding:14px;gap:4px;border-top:2px solid var(--forest)}
+#market .tick{color:#163c32;background:none;flex:1;border:none;font-weight:bold;padding:12px 0}
+#market .tick:hover,#market .tick.on{background:var(--lime);box-shadow:inset 0 0 0 1px var(--forest)}
+#market .note{font:13px/1.6 monospace;margin-top:18px}
+.dark.atlas{background:#102721;color:#fff}.dark #market h1 span{color:#ffa88a}
+@media(max-width:800px){#market .poster{grid-template-columns:100%}#market .counter{border-left:none;padding:27px 7%;grid-row:3}#market .rail{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:2px solid var(--forest)}#market .play,#market .tick:first-of-type{grid-column:span 3}#market .play+button{grid-column:span 3}#market .tick{padding:8px 0}#market .stamp{font-size:10px}#market .ticket{padding:16px;font-size:12px}#market .sea{padding:0}.atlas nav,nav{gap:3px}nav button{font-size:12px;padding:9px 6px}#market .total{font-size:19px}}
+</style>
+<header><nav><strong><i>big</i>basket &nbsp; <small style="color:white;letter-spacing:1px">INSIGHTS</small></strong><button id=atlasTab onclick="view(2)">Grocery atlas</button><button id=tn onclick="view(0)">Order details</button><button id=india onclick="view(1)">India financials</button><button id=mode aria-label="Toggle dark mode" onclick="theme(true)"></button></nav></header>
 <main><div id=content>Loading data…</div><footer id=foot></footer></main>
 <dialog id=modal></dialog><script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:1}),rs=n=>'₹'+fmt(n),pct=n=>fmt(n*100)+'%',sum=a=>a.reduce((s,r)=>s+ +r[6],0),months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
-let data,co,header,sel={},national=0,metric='value',filtered
+let data,co,header,sel={},national=2,metric='value',filtered
 const cards=rows=>'<div class=cards>'+rows.map(([l,v,s])=>`<article>${l}<b>${v}</b><small>${s}</small></article>`).join('')+'</div>'
 const table=(head,rows)=>'<div class=scroll><table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'
 function bars(rows,f=rs){let max=Math.max(...rows.map(r=>r[1]),1);return rows.map(([l,n])=>`<div class=row><span>${l}</span><div class=track><div class=bar style="width:${100*n/max}%"></div></div><em>${f(n)}</em></div>`).join('')}
 function plot(rows,money=true,click=true){let max=Math.max(1,...rows.map(r=>r[1]));return '<div class=plot>'+rows.map(([l,v])=>`<button class=col style="height:${v/max*88}%" title="${l} · ${money?rs(v):fmt(v)}" ${click?'onclick="pick(2,\''+l+'\')"':'disabled'}><span>${v>=1000?fmt(v/1000)+'k':fmt(v)}</span><small>${l.slice(0,3)}</small></button>`).join('')+'</div>'}
 function pick(k,v){sel[k]=sel[k]===v?'':v;view(0)}
+let timer=null,place='',period=''
+const towns=[['Chennai',381,65,-132,-29],['Salem',237,147,-108,-50],['Coimbatore',163,201,-155,13],['Tiruchirappalli',273,218,13,-16],['Madurai',240,281,-133,17]]
+function stopReel(){
+ clearInterval(timer);timer=null
+ if($('play'))$('play').textContent='▶ Play year'
+}
+function atlas(){
+ $('content').innerHTML=`<div id=market><div class=mapTitle><h1>The grocery <span>atlas</span></h1><div class=stamp>Sample orders<br>Tamil Nadu · 2025</div></div>
+ <div class=poster><div class=sea>
+ <svg viewBox="0 0 500 440" aria-label="Tamil Nadu order map">
+ <defs><path id=state d="M354,214 354,218 354,229 355,231 355,243 355,248 353,249 350,250 349,248 340,246 342,247 344,248 346,249 349,250 336,248 334,247 338,246 335,245 333,246 328,247 325,246 322,248 318,250 316,252 316,255 314,256 314,262 315,264 314,267 311,270 307,275 306,277 305,279 304,281 301,284 297,290 296,292 295,294 293,297 293,300 292,302 294,306 295,308 301,313 303,314 306,314 315,315 318,313 321,313 320,315 321,317 322,319 327,322 322,320 317,317 313,317 311,316 307,317 304,317 302,316 297,315 295,316 293,317 289,317 286,319 283,319 281,321 277,321 275,323 273,324 264,325 262,326 259,327 257,328 248,336 246,338 244,342 244,347 243,349 246,348 244,350 243,352 241,355 241,358 240,367 238,371 236,375 232,377 219,385 217,388 208,389 205,390 203,392 200,395 196,394 187,391 185,390 183,388 181,387 174,382 176,380 177,378 178,375 180,373 180,369 182,368 184,366 184,363 179,359 178,357 178,354 179,352 182,348 183,344 182,342 180,341 179,339 177,335 180,331 181,329 183,326 187,314 188,311 190,306 193,303 192,301 190,298 189,296 187,295 183,297 181,296 179,295 178,293 182,283 181,280 181,277 183,272 182,266 181,264 184,256 184,253 182,251 182,248 180,246 179,244 177,245 175,246 172,247 170,248 167,251 165,252 163,253 161,252 159,250 157,248 155,246 155,243 154,241 153,239 154,237 155,231 154,226 155,224 158,223 158,219 159,217 158,215 156,214 155,211 151,208 147,207 145,204 144,202 145,200 147,199 149,200 151,199 149,197 148,194 147,192 145,190 146,188 144,187 142,188 138,188 135,188 133,187 131,188 129,187 131,184 135,181 136,179 134,178 133,176 131,175 129,174 127,173 120,171 117,170 116,168 115,166 115,163 118,162 120,163 123,162 125,160 127,159 128,157 130,155 132,154 135,155 136,158 137,160 140,160 150,159 154,160 156,155 157,152 160,149 163,148 165,147 168,148 171,152 174,151 175,149 181,149 183,148 186,148 187,150 191,149 194,149 195,147 196,143 198,141 200,140 207,139 209,138 211,136 213,133 215,131 216,129 215,124 212,123 210,122 198,122 197,120 198,117 201,115 203,113 205,111 206,109 207,105 206,103 204,101 204,97 205,94 206,91 209,91 212,91 215,89 217,88 216,86 217,84 218,82 219,79 222,78 225,78 227,79 229,80 230,82 233,82 234,80 238,81 241,83 243,84 247,85 250,90 252,91 255,93 257,94 260,94 262,93 264,90 265,88 267,87 270,85 272,80 273,75 274,73 275,70 276,68 279,67 281,66 283,65 286,65 289,64 290,66 292,67 293,65 294,63 297,64 299,66 302,67 306,67 309,67 311,64 314,60 317,60 319,61 321,58 323,57 326,55 326,52 327,50 328,48 330,47 333,48 335,49 336,51 342,50 344,52 346,55 349,55 350,53 348,52 349,50 352,50 356,49 361,45 361,42 363,40 365,39 367,38 366,36 367,34 369,35 371,36 370,39 373,39 377,40 381,39 382,41 384,42 386,41 387,45 387,48 386,52 385,54 386,57 385,59 384,61 385,63 383,65 383,68 382,72 381,80 381,85 379,89 379,92 377,94 376,98 374,104 372,108 370,112 368,113 366,117 364,119 361,120 364,120 361,125 359,127 357,131 355,133 355,137 354,139 352,140 350,141 348,140 349,138 346,137 344,136 342,137 344,139 345,141 345,144 346,146 349,147 352,147 351,149 350,151 349,157 348,160 348,164 350,171 351,173 352,176 350,177 347,177 343,181 347,179 349,178 352,179 353,184 354,191 354,201 352,203 350,204 348,203 346,204 344,205 345,207 347,208 349,209 351,210 350,212 352,213 354,214Z"/><pattern id=fields width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V13" stroke="#6ea751" stroke-width="2" opacity=".3"/></pattern></defs>
+ <g fill="none" stroke="#faf8e0" stroke-width="2" opacity=".7">${[[44,290],[348,342],[410,122],[70,364],[426,291]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 0q6 -7 12 0t12 0t12 0 M6 8q6 -7 12 0t12 0t12 0"/>`).join('')}</g>
+ <use href="#state" fill="#4d9571" stroke="#163e33" stroke-width="2" y="6"/><use href="#state" fill="#d2ee86" stroke="#163e33" stroke-width="2" stroke-linejoin="round"/><use href="#state" fill="url(#fields)"/>
+ <g transform="translate(56 58)" stroke="#163e33" stroke-width="2"><circle r="32" fill="#ffcf49"/><path d="M-21 -9H21L16 14H-16Z" fill="#fffcf0"/><path d="M-12 -6L-3 -21M12 -6L3 -21M-9 -2V8M0 -2V8M9 -2V8" stroke-width="3" stroke-linecap="round"/></g>
+ <text x="390" y="177" font-family="Georgia" font-style="italic" font-size="15" fill="#317967">Bay of Bengal</text>
+ <text x="27" y="415" font-family="monospace" font-size="13" fill="#164439">● Orders by city</text>
+ <g id=markers></g></svg></div>
+ <div class=counter><div class=ticket><div class=label>BigBasket / Order summary</div><h2 id=town></h2><div id=when class=label></div><div id=bill class=bill></div><div class="line total"><span>Total</span><span id=amount></span></div><div id=details style="margin-top:11px"></div><button class=cta onclick="drill('')">Explore these orders →</button></div></div>
+ <div class=rail><button class=play id=play>▶ Play year</button>${['Year',...months].map(m=>`<button class=tick>${m}</button>`).join('')}</div></div>
+ <div class=note>Tap a city to filter. Tap it again to see all five. Choose a receipt line to explore that category. Order value includes returns and cancellations. Map outline from Natural Earth.</div></div>`
+ $('markers').innerHTML=towns.map(([city,x,y,dx,dy])=>`<g class=pin tabindex="0" role="button" transform="translate(${x} ${y})" aria-label="${city}"><path d="M0 0L${dx+65} ${dy+20}" stroke="#173e32" stroke-width="2"/><circle fill="#fe7647" stroke="#173e32" stroke-width="2"/><circle r="4" fill="#173e32"/><g transform="translate(${dx} ${dy})"><rect width="${city.length>12?143:124}" height="43" rx="10" stroke="#163e33" stroke-width="1.6" fill="#fffcf0"/><text x="10" y="18" font-size="16" font-weight="bold" fill="#143e34">${city}</text><text x="10" y="35" font-size="14" fill="#143e34"></text></g></g>`).join('')
+ document.querySelectorAll('.pin').forEach((pin,i)=>{
+  pin.onclick=()=>{place=place===towns[i][0]?'':towns[i][0];paint()}
+  pin.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pin.onclick()}}
+ })
+ document.querySelectorAll('.tick').forEach((b,i)=>b.onclick=()=>{stopReel();period=months[i-1]||'';paint()})
+ $('play').onclick=()=>{
+  if(timer)return stopReel()
+  $('play').textContent='Ⅱ Pause'
+  function step(){period=months[(months.indexOf(period)+1)%12];paint();if(period==='Dec')stopReel()}
+  timer=setInterval(step,1700);step()
+ }
+ paint()
+}
+function drill(category){
+ sel={2:period,3:place,4:category};selectedMetric=0;view(0);window.scrollTo(0,0)
+}
+function paint(){
+ const base=data.filter(r=>!period||r[2]===period),rows=base.filter(r=>!place||place===r[3]),total=sum(rows)
+ document.querySelectorAll('.pin').forEach((pin,i)=>{
+  const city=towns[i][0],count=base.filter(r=>r[3]===city).length
+  pin.querySelector('circle').setAttribute('r',6+18*Math.sqrt(count/base.length))
+  pin.querySelector('rect').setAttribute('fill',place===city?'#ffcf49':'#fffcf0')
+  pin.setAttribute('aria-pressed',city===place)
+  pin.querySelector('text:last-child').textContent=fmt(count)+' orders'
+ })
+ document.querySelectorAll('.tick').forEach((b,i)=>{b.classList.toggle('on',(months[i-1]||'')===period);b.setAttribute('aria-pressed',b.classList.contains('on'))})
+ $('town').textContent=place||'Tamil Nadu'
+ $('when').textContent=(period||'Jan – Dec')+' 2025 · '+fmt(rows.length)+' orders'
+ $('amount').textContent=rs(total)
+ $('details').textContent=rows.length?rs(total/rows.length)+' avg · '+pct(rows.filter(r=>r[10]==='Delivered').length/rows.length)+' delivered':'No orders'
+ const cats=[...new Set(data.map(r=>r[4]))].sort()
+ if(!$('bill').children.length)for(const c of cats){
+  const btn=document.createElement('button');btn.className='item';btn.innerHTML='<span></span><span></span>';btn.firstChild.textContent=c;btn.onclick=()=>drill(c);$('bill').append(btn)
+ }
+ cats.forEach((c,i)=>{
+  const btn=$('bill').children[i],v=sum(rows.filter(r=>r[4]===c))
+  btn.lastChild.textContent=rs(v);btn.style.setProperty('--w',100*v/(total||1)+'%');btn.title=pct(v/(total||1))+' of order value'
+ })
+}
+
 function view(n){
+stopReel()
+document.body.classList.toggle('atlas',n===2)
+$('atlasTab').className=n===2?'active':''
+if(n===2){national=2;$('tn').className=$('india').className='';return atlas()}
+
 national=n;$('tn').className=n?'':'active';$('india').className=n?'active':''
 if(n)return finance()
 let filters=[[3,'City'],[4,'Category'],[2,'Month'],[7,'Vehicle'],[10,'Status']].map(([k,l])=>`<label>${l}<select onchange="pick(${k},this.value)"><option value="">All</option>${(k===2?months:[...new Set(data.map(r=>r[k]))].sort()).map(v=>`<option ${sel[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')
@@ -137,7 +236,7 @@ const palette=[['#ccf6dc','#087956'],['#e0deff','#6650c9'],['#ffe2ca','#bc5123']
 function theme(toggle){
  if(toggle)document.body.classList.toggle('dark')
  $('mode').textContent=document.body.classList.contains('dark')?'☀':'☾'
- try{localStorage.bbtheme=document.body.className}catch{}
+ try{localStorage.bbtheme=document.body.classList.contains('dark')?'dark':''}catch{}
 }
 try{if(localStorage.bbtheme==='dark')document.body.classList.add('dark')}catch{}
 theme(false)
