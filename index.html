@@ -3,8 +3,30 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#152f29;font:14px Arial,sans-serif}header{background:#103c33;color:white}main,nav{max-width:1260px;margin:auto;padding:25px 4%}nav,.line,.filters,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding-block:17px}strong{font-size:22px;letter-spacing:-1px;margin-right:auto}strong i{color:#baf671}button,select{border:1px solid #d7e1da;border-radius:8px;padding:10px 14px;background:white;color:inherit;cursor:pointer;font:inherit}nav button{background:transparent;border-color:transparent;color:#d6e7df}.active,button:hover{background:#c3f587;color:#143a30}h1{letter-spacing:-1px;font-size:30px;margin:9px 0}h2{font-size:17px;margin:0 0 18px}p,small,label{color:#536960;line-height:1.55}small{font-size:12px}.line{justify-content:space-between}.tag{background:#fff0cc;color:#835109;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:bold}.filters{margin:18px 0;align-items:end}select{display:block;margin-top:4px;width:100%}label{flex:1;font-size:12px}.grid,.cards{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:16px 0}.cards{grid-template-columns:repeat(4,1fr)}article{background:white;border:1px solid #dfe7df;border-radius:15px;padding:21px;min-width:0}.cards article:first-child{background:#104c3b;color:white}.cards article:first-child small{color:#caf0d7}b{display:block;font-size:clamp(21px,2.2vw,32px);margin:9px 0;letter-spacing:-1px}.row{margin:15px 0;font-size:13px}.row span{width:38%}.track{flex:1;background:#edf3ef;border-radius:4px;overflow:hidden}.bar{background:#229566;height:11px;border-radius:4px}.row em{width:77px;text-align:right;font-style:normal;font-weight:bold}.plot{height:212px;display:flex;align-items:end;gap:1%;background:repeating-linear-gradient(0deg,#eaf0eb 0 1px,transparent 1px 25%);margin:20px 0 30px}.col{flex:1;position:relative;min-width:0;background:#19865e;border:0;padding:0;border-radius:5px 5px 0 0}.col:hover,.col:focus{background:#a2da56}.col small,.col span{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;bottom:-22px}.col span{bottom:calc(100% + 4px);color:#164739}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:11px;border-bottom:1px solid #edf1ec}td:first-child,th:first-child{text-align:left}th{color:#536960;font-size:12px}aside{padding:14px;background:#e0f1e2;border-radius:9px;line-height:1.5}article .line h2{margin:0}footer{margin:20px 0;color:#536960}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}label{flex:1 1 42%}article{padding:14px}strong{width:100%}.plot span{display:none}.cards,.grid{gap:9px}nav button{padding:9px}.row{gap:6px}.cards article{padding:12px}h1{font-size:25px}}
 dialog{width:min(920px,96vw);border:0;border-radius:18px;color:inherit;padding:22px;max-height:90vh}dialog::backdrop{background:#092820aa;backdrop-filter:blur(4px)}dialog section{padding:1px 14px;background:#f5f8f6;border-radius:10px;margin-top:10px;overflow:hidden}dialog .row span{width:30%}dialog .row em{width:90px}input{padding:11px;border:1px solid #becdc5;border-radius:8px;font:inherit;flex:1;min-width:0}#sort{width:auto}.tools{justify-content:flex-start}.tools button{background:#104c3b;color:white}.tools button:hover{background:#197657}.breakdown{border:0;width:100%;padding:9px 4px;text-align:left;margin:2px 0}.breakdown:hover,.breakdown[aria-pressed=true]{background:#dcf6d8}.city{color:#106447;border:0;text-decoration:underline;padding:4px}button:disabled{cursor:default}#results button:disabled{opacity:.45}.bar{animation:grow .35s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){.bar{animation:none}}
-</style>
-<header><nav><strong><i>big</i>basket &nbsp; <small style="color:white;letter-spacing:1px">INSIGHTS</small></strong><button id=tn onclick="view(0)">Tamil Nadu orders</button><button id=india onclick="view(1)">India financials</button></nav></header>
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 0 0,#d9f6df,transparent 43%),#f4f5fa;color:#192436;font-variant-numeric:tabular-nums;min-height:100vh}
+header{background:#152643}nav{padding-block:14px}nav strong:before{content:'●';color:#c4fc76;margin-right:9px}nav button,.tools button{border-radius:32px}#mode{font-size:20px;border:1px solid #ffffff50;padding:6px 10px}h1{letter-spacing:-1.4px;font-size:34px}
+article,.filters{box-shadow:0 5px 22px #26375608;border:1px solid #17243c0c;border-radius:20px;background:white}
+main .filters{padding:14px 18px;margin:13px 0}dialog .filters{box-shadow:none;border:none}
+.tools{margin:0;gap:7px}.tools button{background:#1a2b47;font-size:13px}.tools button:hover{background:#4159b9}
+button,article,select{transition:background .2s,transform .2s,box-shadow .2s}button:active{transform:scale(.96)}
+.kpis article.kpi{background:var(--tint);color:#17243a;position:relative;cursor:pointer;border:2px solid transparent;padding:17px;overflow:hidden;font-weight:600}
+.kpis article.kpi small{color:#425168;font-weight:400}.kpi b{margin:12px 0 3px}.kpi svg{display:block;width:100%;height:34px;margin-top:12px;color:var(--ink)}
+.kpi:before{content:'+' ;float:right;color:var(--ink);font-size:18px}.kpis article[aria-pressed=true]{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}.kpi[aria-pressed=true]:before{content:'✓'}
+.kpi:hover,.tools button:hover{transform:translateY(-4px)}:focus-visible{outline:3px solid #9063ef;outline-offset:3px}
+aside{background:#1a2b47;color:#f5f8ff;padding:15px 19px;border-radius:14px}aside strong{color:#bef781}
+.switch{display:flex;gap:3px}.switch button{padding:7px 12px;font-size:12px}.switch .chosen{background:#22395d;color:white}
+.readout{font-size:16px;font-weight:bold;margin:18px 0 2px}.chart{position:relative;height:200px;margin-bottom:24px;background:repeating-linear-gradient(to top,#8293aa30 0 1px,transparent 1px 25%)}
+.chart svg{width:100%;height:100%;overflow:visible}.point{position:absolute;bottom:0;height:100%;width:8.333%;border:0;background:none;padding:0;border-radius:6px}.point small{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%)}.point:hover,.point:focus-visible,.point.selected{background:#7789c825}
+.point i{position:absolute;left:50%;transform:translate(-50%,50%);width:11px;height:11px;border:3px solid var(--accent);background:white;border-radius:100%;transition:box-shadow .2s}
+.point:hover i,.point.selected i,.point:focus i{box-shadow:0 0 0 7px #869acf55}.point i.column{width:66%;border:0;border-radius:7px 7px 0 0;background:var(--accent);transform:translateX(-50%);transform-origin:bottom;animation:rise .45s ease-out}
+@keyframes rise{from{scale:1 0}}@keyframes trace{from{stroke-dashoffset:1}}
+.breakdown .bar{background:var(--tone,#188764);height:13px;border-radius:8px}.breakdown:hover{transform:translateX(3px)}
+.ring{display:block;width:150px;margin:10px auto}.slice{cursor:pointer;transition:stroke-width .2s}.slice:hover,.slice:focus{stroke-width:19;outline:none}
+body.dark{background:#0d1627;color:#edf4ff;color-scheme:dark}.dark :is(article,.filters,dialog,dialog section,select,input,button:not(nav button,.point,.col,.chosen)){background:#1c2b43;color:#edf4ff;border-color:#374960}.dark :is(small,p,label,th,footer,.col span){color:#becde0}.dark .track{background:#384865}.dark :is(td,th){border-color:#344661}.dark .breakdown:hover,.dark .tools button:hover{background:#324a69}.dark .chosen{background:#bafb81;color:#14263c}.dark .plot{background:none}
+@media(max-width:850px){.kpis article.kpi{padding:11px;font-size:13px}.kpi small{font-size:11px}.kpi svg{height:25px}h1{font-size:27px}#mode{position:absolute;top:10px;right:5%}.point small{font-size:10px}.tools{margin-top:5px}main .filters{padding:12px}.chart{height:158px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dark .kpis article.kpi{color:#17243a}.dark .kpis article.kpi small{color:#425168}.dark .chart{--accent:#98e4ca!important}.dark nav button:hover{color:#17243a}.dark .point small{color:#edf4ff}</style>
+<header><nav><strong><i>big</i>basket &nbsp; <small style="color:white;letter-spacing:1px">INSIGHTS</small></strong><button id=tn onclick="view(0)">Tamil Nadu orders</button><button id=india onclick="view(1)">India financials</button><button id=mode aria-label="Toggle dark mode" onclick="theme(true)"></button></nav></header>
 <main><div id=content>Loading data…</div><footer id=foot></footer></main>
 <dialog id=modal></dialog><script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:1}),rs=n=>'₹'+fmt(n),pct=n=>fmt(n*100)+'%',sum=a=>a.reduce((s,r)=>s+ +r[6],0),months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
@@ -22,14 +44,14 @@ let a=filtered=data.filter(r=>Object.entries(sel).every(([k,v])=>!v||r[k]===v)),
 let group=k=>[...new Set(a.map(r=>r[k]))].map(l=>[l,a.filter(r=>r[k]===l)]).sort((x,y)=>sum(y[1])-sum(x[1]))
 let cities=group(3),cats=group(4),money=metric==='value'
 $('content').innerHTML=`<div class=line><h1>Order overview</h1><span class=tag>Sample data · Jan–Dec 2025</span></div>
-<div class=filters>${filters}<button onclick="sel={};view(0)">↺ Reset</button></div>`+(count?cards([['Order value',rs(total),'All selected statuses'],['Orders',fmt(count),fmt(a.reduce((s,r)=>s+ +r[5],0))+' items'],['Average order',rs(total/count),'Value per order'],['Delivered',pct(d.length/count),fmt(d.length)+' of '+fmt(count)+' selected']])+
+<div class=filters>${filters}<button onclick="sel={};selectedMetric=0;view(0)">↺ Reset</button></div>`+(count?cards([['Order value',rs(total),'All selected statuses'],['Orders',fmt(count),fmt(a.reduce((s,r)=>s+ +r[5],0))+' items'],['Average order',rs(total/count),'Value per order'],['Delivered',pct(d.length/count),fmt(d.length)+' of '+fmt(count)+' selected']])+
 `<aside><strong style="font-size:15px;letter-spacing:0">${cities[0][0]}</strong> accounts for ${pct(sum(cities[0][1])/total)} of selected order value. The leading category is ${cats[0][0]} at ${rs(sum(cats[0][1]))}.</aside>
 <div class=grid><article><div class=line><h2>Monthly trend</h2><select style="width:auto" aria-label="Trend metric" onchange="metric=this.value;view(0)"><option value=value>Order value (₹)</option><option ${money?'':'selected'} value=count>Orders</option></select></div>
 ${plot(months.map(l=>{let b=a.filter(r=>r[2]===l);return [l,money?sum(b):b.length]}),money)}<small>Select a month to filter. Select it again to clear.</small></article>
 <article><h2>Order value by category</h2>${bars(cats.map(([l,b])=>[l,sum(b)]))}</article>
 <article><h2>City performance</h2>${table(['City','Orders','Value','Delivered','Avg. min¹'],cities.map(([l,b])=>{let c=b.filter(r=>r[10]==='Delivered');return [l,fmt(b.length),rs(sum(b)),pct(c.length/b.length),c.length?fmt(c.reduce((s,r)=>s+ +r[9],0)/c.length):'—']}))}<small>¹ Delivery time covers delivered orders only.</small></article>
 <article><h2>Delivery status</h2>${bars(group(10).map(([l,b])=>[l,b.length]),fmt)}<hr style="border:1px solid #edf3ef"><p>Delivered order value</p><b>${rs(sum(d))}</b><button onclick="download()">↓ Export selected orders</button></article></div>`:'<aside>No matching orders. Reset filters to see all orders.</aside>')
-enhance()
+enhance();design()
 }
 let pair=['Chennai','Coimbatore'],page=0
 function enhance(){
@@ -110,5 +132,76 @@ async function refresh(){if($("modal").open)return;try{
 let [csv,c]=window.embedded||await Promise.all(['orders.csv','company.json'].map(async (u,i)=>{let r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error();return i?r.json():r.text()}))
 let lines=csv.trim().split(/\r?\n/);header=lines.shift();data=lines.map(l=>l.split(','));co=c;view(national);$('foot').textContent=window.embedded?'Offline snapshot · 2025 sample orders':'Checks repository files every 5 minutes · Last checked '+new Date().toLocaleTimeString()
 }catch(e){$('foot').textContent='Unable to load updates. Retry by reloading the page.';console.error(e)}}
+let selectedMetric=0,styleMode='Line'
+const palette=[['#ccf6dc','#087956'],['#e0deff','#6650c9'],['#ffe2ca','#bc5123'],['#d3ecff','#236bb1']]
+function theme(toggle){
+ if(toggle)document.body.classList.toggle('dark')
+ $('mode').textContent=document.body.classList.contains('dark')?'☀':'☾'
+ try{localStorage.bbtheme=document.body.className}catch{}
+}
+try{if(localStorage.bbtheme==='dark')document.body.classList.add('dark')}catch{}
+theme(false)
+function design(){
+ const grid=document.querySelector('.cards')
+ if(!grid)return
+ const actions=document.querySelector('.tools')
+ document.querySelector('main .line').after(actions)
+ const series=months.map(m=>data.filter(r=>r[2]===m&&Object.entries(sel).every(([k,v])=>k==='2'||!v||r[k]===v)))
+ const metrics=[
+ ['Order value',sum,rs],
+ ['Orders',a=>a.length,fmt],
+ ['Average order',a=>a.length?sum(a)/a.length:null,rs],
+ ['Delivered share',a=>a.length?a.filter(r=>r[10]==='Delivered').length/a.length:null,pct]]
+ const values=metrics.map(([,fn])=>series.map(fn))
+ grid.classList.add('kpis')
+ grid.querySelectorAll('article').forEach((card,j)=>{
+  const [tint,ink]=palette[j],a=values[j],max=Math.max(...a,0.001)
+  card.style.cssText='--tint:'+tint+';--ink:'+ink
+  card.className='kpi';card.tabIndex=0;card.setAttribute('role','button')
+  card.title='Show monthly '+metrics[j][0].toLowerCase()
+  card.insertAdjacentHTML('beforeend',`<svg aria-hidden="true" viewBox="0 0 220 40" preserveAspectRatio="none"><path d="${a.map((v,i)=>v===null?'':((i&&a[i-1]!==null?'L':'M')+i*20+' '+(37-34*v/max))).join(' ')}" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>`)
+  card.onclick=()=>{selectedMetric=j;draw();if(innerWidth<851)panel.scrollIntoView({block:'nearest'})}
+  card.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();card.click()}}
+ })
+ const panel=document.querySelector('.grid article')
+ function draw(){
+  grid.querySelectorAll('article').forEach((c,i)=>c.setAttribute('aria-pressed',i===selectedMetric))
+  const [name,,format]=metrics[selectedMetric],a=values[selectedMetric],max=Math.max(...a,0.001)
+  const y=v=>90*v/max,accent=palette[selectedMetric][1]
+  panel.style.setProperty('--accent',accent)
+  panel.innerHTML=`<div class=line><h2>${name} by month</h2><div class=switch>${['Line','Bars'].map(s=>`<button class="${s===styleMode?'chosen':''}">${s}</button>`).join('')}</div></div><div class=readout id=readout></div><div class=chart id=chart></div><small>Choose a card to change the trend. Tap a month to filter or clear it.</small>`
+  panel.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{styleMode=btn.textContent;draw()})
+  const path=a.map((v,i)=>v===null?'':((i&&a[i-1]!==null?'L':'M')+(i*10+5)+' '+(100-y(v)))).join(' ')
+  if(styleMode==='Line')$('chart').innerHTML=`<svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="none"><defs><linearGradient id=wash x2="0" y2="1"><stop stop-color="${accent}" stop-opacity=".32"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient></defs>${a.includes(null)?'':`<path fill="url(#wash)" d="${path} L115 100 H5 Z"/>`}<path d="${path}" fill="none" stroke="${accent}" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" style="animation:trace .6s ease-out"/></svg>`
+  const label=i=>months[i]+' 2025 · '+(a[i]===null?'No orders':format(a[i]))
+  const home=sel[2]?months.indexOf(sel[2]):a.indexOf(Math.max(...a))
+  const show=i=>$('readout').textContent=label(i)
+  show(home)
+  months.forEach((m,i)=>{
+   const btn=document.createElement('button')
+   btn.className='point'+(m===sel[2]?' selected':'');btn.style.left=i*100/12+'%'
+   btn.setAttribute('aria-label',label(i));btn.setAttribute('aria-pressed',m===sel[2])
+   btn.innerHTML='<small>'+m+'</small>'+(a[i]===null?'':styleMode==='Line'?`<i style="bottom:${y(a[i])}%"></i>`:`<i class=column style="bottom:0;height:${y(a[i])}%"></i>`)
+   btn.onmouseenter=btn.onfocus=()=>show(i);btn.onmouseleave=btn.onblur=()=>show(home)
+   btn.onclick=()=>pick(2,m)
+   $('chart').append(btn)
+  })
+ }
+ draw()
+ const tones=['#138966','#7665ce','#eb9041','#3483c7','#cd628c','#219997']
+ const panels=document.querySelectorAll('.grid article')
+ panels[1].querySelectorAll('.breakdown').forEach((btn,i)=>btn.style.setProperty('--tone',tones[i]))
+ const status=panels[3],colors={Delivered:'#13996d',Cancelled:'#dc5a57',Returned:'#e79a34'}
+ let offset=0
+ const buttons=[...status.querySelectorAll('.breakdown')]
+ const slices=buttons.map(btn=>{
+  const name=btn.firstElementChild.textContent,share=filtered.filter(r=>r[10]===name).length/filtered.length
+  btn.style.setProperty('--tone',colors[name])
+  const arc=`<circle class=slice cx="60" cy="60" r="48" pathLength="100" stroke="${colors[name]}" stroke-dasharray="${100*share} 100" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"><title>${name} · ${pct(share)}</title></circle>`
+  offset+=100*share;return arc
+ })
+ status.querySelector('small').insertAdjacentHTML('afterend',`<svg class=ring viewBox="0 0 120 120"><g fill="none" stroke-width="14">${slices.join('')}</g><text x="60" y="60" fill="currentColor" font-size="18" font-weight="bold" text-anchor="middle">${fmt(filtered.length)}</text><text x="60" y="76" fill="currentColor" text-anchor="middle" font-size="11">orders</text></svg>`)
+ status.querySelectorAll('.slice').forEach((arc,i)=>arc.onclick=()=>buttons[i].click())
+}
 refresh();if(!window.embedded)setInterval(refresh,300000)
 </script></html>
