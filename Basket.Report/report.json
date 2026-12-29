@@ -1,0 +1,121 @@
+{
+  "config": "{\"version\":\"5.59\"}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "ReportSection0",
+      "displayName": "Tamil Nadu sample orders \u00b7 2025",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 10,
+          "width": 410,
+          "height": 145,
+          "z": 0,
+          "tabOrder": 0,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000010000000001\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 10, \"width\": 410, \"height\": 145, \"z\": 0, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Orders.Order value INR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Order value INR\"}, \"Name\": \"Orders.Order value INR\"}]}, \"drillFilterOtherVisuals\": true}}"
+        },
+        {
+          "x": 420,
+          "y": 10,
+          "width": 410,
+          "height": 145,
+          "z": 1,
+          "tabOrder": 1,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000010000000002\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 10, \"width\": 410, \"height\": 145, \"z\": 1, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Orders.Orders placed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Orders placed\"}, \"Name\": \"Orders.Orders placed\"}]}, \"drillFilterOtherVisuals\": true}}"
+        },
+        {
+          "x": 840,
+          "y": 10,
+          "width": 410,
+          "height": 145,
+          "z": 2,
+          "tabOrder": 2,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000010000000003\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 840, \"y\": 10, \"width\": 410, \"height\": 145, \"z\": 2, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Orders.Delivered share\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Delivered share\"}, \"Name\": \"Orders.Delivered share\"}]}, \"drillFilterOtherVisuals\": true}}"
+        },
+        {
+          "x": 0,
+          "y": 165,
+          "width": 620,
+          "height": 265,
+          "z": 3,
+          "tabOrder": 3,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000010000000004\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 165, \"width\": 620, \"height\": 265, \"z\": 3, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Orders.city\"}], \"Y\": [{\"queryRef\": \"Orders.Order value INR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"city\"}, \"Name\": \"Orders.city\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Order value INR\"}, \"Name\": \"Orders.Order value INR\"}]}, \"drillFilterOtherVisuals\": true}}"
+        },
+        {
+          "x": 630,
+          "y": 165,
+          "width": 620,
+          "height": 265,
+          "z": 4,
+          "tabOrder": 4,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000010000000005\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 630, \"y\": 165, \"width\": 620, \"height\": 265, \"z\": 4, \"tabOrder\": 4}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Orders.category\"}], \"Y\": [{\"queryRef\": \"Orders.Order value INR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"category\"}, \"Name\": \"Orders.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Order value INR\"}, \"Name\": \"Orders.Order value INR\"}]}, \"drillFilterOtherVisuals\": true}}"
+        },
+        {
+          "x": 0,
+          "y": 435,
+          "width": 620,
+          "height": 265,
+          "z": 5,
+          "tabOrder": 5,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000010000000006\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 435, \"width\": 620, \"height\": 265, \"z\": 5, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Orders.vehicle_type\"}], \"Y\": [{\"queryRef\": \"Orders.Orders placed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"vehicle_type\"}, \"Name\": \"Orders.vehicle_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Orders placed\"}, \"Name\": \"Orders.Orders placed\"}]}, \"drillFilterOtherVisuals\": true}}"
+        },
+        {
+          "x": 630,
+          "y": 435,
+          "width": 620,
+          "height": 265,
+          "z": 6,
+          "tabOrder": 6,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000010000000007\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 630, \"y\": 435, \"width\": 620, \"height\": 265, \"z\": 6, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Orders.delivery_status\"}], \"Y\": [{\"queryRef\": \"Orders.Orders placed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"delivery_status\"}, \"Name\": \"Orders.delivery_status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Orders placed\"}, \"Name\": \"Orders.Orders placed\"}]}, \"drillFilterOtherVisuals\": true}}"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1
+    },
+    {
+      "name": "ReportSection1",
+      "displayName": "India \u00b7 \u20b9 crore \u00b7 losses shown positive",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 10,
+          "width": 620,
+          "height": 690,
+          "z": 0,
+          "tabOrder": 0,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000020000000001\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 10, \"width\": 620, \"height\": 690, \"z\": 0, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Finance.Metric\"}], \"Y\": [{\"queryRef\": \"Finance.FY24 crore\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Finance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Metric\"}, \"Name\": \"Finance.Metric\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"FY24 crore\"}, \"Name\": \"Finance.FY24 crore\"}]}, \"drillFilterOtherVisuals\": true}}"
+        },
+        {
+          "x": 630,
+          "y": 10,
+          "width": 620,
+          "height": 690,
+          "z": 1,
+          "tabOrder": 1,
+          "filters": "[]",
+          "config": "{\"name\": \"00000000020000000002\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 630, \"y\": 10, \"width\": 620, \"height\": 690, \"z\": 1, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Finance.Metric\"}], \"Y\": [{\"queryRef\": \"Finance.FY25 crore\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"Finance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Metric\"}, \"Name\": \"Finance.Metric\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"FY25 crore\"}, \"Name\": \"Finance.FY25 crore\"}]}, \"drillFilterOtherVisuals\": true}}"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1
+    }
+  ],
+  "resourcePackages": []
+}
