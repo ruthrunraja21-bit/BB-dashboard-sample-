@@ -2,10 +2,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#152f29;font:14px Arial,sans-serif}header{background:#103c33;color:white}main,nav{max-width:1260px;margin:auto;padding:25px 4%}nav,.line,.filters,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding-block:17px}strong{font-size:22px;letter-spacing:-1px;margin-right:auto}strong i{color:#baf671}button,select{border:1px solid #d7e1da;border-radius:8px;padding:10px 14px;background:white;color:inherit;cursor:pointer;font:inherit}nav button{background:transparent;border-color:transparent;color:#d6e7df}.active,button:hover{background:#c3f587;color:#143a30}h1{letter-spacing:-1px;font-size:30px;margin:9px 0}h2{font-size:17px;margin:0 0 18px}p,small,label{color:#536960;line-height:1.55}small{font-size:12px}.line{justify-content:space-between}.tag{background:#fff0cc;color:#835109;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:bold}.filters{margin:18px 0;align-items:end}select{display:block;margin-top:4px;width:100%}label{flex:1;font-size:12px}.grid,.cards{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:16px 0}.cards{grid-template-columns:repeat(4,1fr)}article{background:white;border:1px solid #dfe7df;border-radius:15px;padding:21px;min-width:0}.cards article:first-child{background:#104c3b;color:white}.cards article:first-child small{color:#caf0d7}b{display:block;font-size:clamp(21px,2.2vw,32px);margin:9px 0;letter-spacing:-1px}.row{margin:15px 0;font-size:13px}.row span{width:38%}.track{flex:1;background:#edf3ef;border-radius:4px;overflow:hidden}.bar{background:#229566;height:11px;border-radius:4px}.row em{width:77px;text-align:right;font-style:normal;font-weight:bold}.plot{height:212px;display:flex;align-items:end;gap:1%;background:repeating-linear-gradient(0deg,#eaf0eb 0 1px,transparent 1px 25%);margin:20px 0 30px}.col{flex:1;position:relative;min-width:0;background:#19865e;border:0;padding:0;border-radius:5px 5px 0 0}.col:hover,.col:focus{background:#a2da56}.col small,.col span{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;bottom:-22px}.col span{bottom:calc(100% + 4px);color:#164739}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:11px;border-bottom:1px solid #edf1ec}td:first-child,th:first-child{text-align:left}th{color:#536960;font-size:12px}aside{padding:14px;background:#e0f1e2;border-radius:9px;line-height:1.5}article .line h2{margin:0}footer{margin:20px 0;color:#536960}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}label{flex:1 1 42%}article{padding:14px}strong{width:100%}.plot span{display:none}.cards,.grid{gap:9px}nav button{padding:9px}.row{gap:6px}.cards article{padding:12px}h1{font-size:25px}}
+dialog{width:min(920px,96vw);border:0;border-radius:18px;color:inherit;padding:22px;max-height:90vh}dialog::backdrop{background:#092820aa;backdrop-filter:blur(4px)}dialog section{padding:1px 14px;background:#f5f8f6;border-radius:10px;margin-top:10px;overflow:hidden}dialog .row span{width:30%}dialog .row em{width:90px}input{padding:11px;border:1px solid #becdc5;border-radius:8px;font:inherit;flex:1;min-width:0}#sort{width:auto}.tools{justify-content:flex-start}.tools button{background:#104c3b;color:white}.tools button:hover{background:#197657}.breakdown{border:0;width:100%;padding:9px 4px;text-align:left;margin:2px 0}.breakdown:hover,.breakdown[aria-pressed=true]{background:#dcf6d8}.city{color:#106447;border:0;text-decoration:underline;padding:4px}button:disabled{cursor:default}#results button:disabled{opacity:.45}.bar{animation:grow .35s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){.bar{animation:none}}
 </style>
 <header><nav><strong><i>big</i>basket &nbsp; <small style="color:white;letter-spacing:1px">INSIGHTS</small></strong><button id=tn onclick="view(0)">Tamil Nadu orders</button><button id=india onclick="view(1)">India financials</button></nav></header>
 <main><div id=content>Loading data…</div><footer id=foot></footer></main>
-<script>
+<dialog id=modal></dialog><script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:1}),rs=n=>'₹'+fmt(n),pct=n=>fmt(n*100)+'%',sum=a=>a.reduce((s,r)=>s+ +r[6],0),months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
 let data,co,header,sel={},national=0,metric='value',filtered
 const cards=rows=>'<div class=cards>'+rows.map(([l,v,s])=>`<article>${l}<b>${v}</b><small>${s}</small></article>`).join('')+'</div>'
@@ -28,7 +29,73 @@ ${plot(months.map(l=>{let b=a.filter(r=>r[2]===l);return [l,money?sum(b):b.lengt
 <article><h2>Order value by category</h2>${bars(cats.map(([l,b])=>[l,sum(b)]))}</article>
 <article><h2>City performance</h2>${table(['City','Orders','Value','Delivered','Avg. min¹'],cities.map(([l,b])=>{let c=b.filter(r=>r[10]==='Delivered');return [l,fmt(b.length),rs(sum(b)),pct(c.length/b.length),c.length?fmt(c.reduce((s,r)=>s+ +r[9],0)/c.length):'—']}))}<small>¹ Delivery time covers delivered orders only.</small></article>
 <article><h2>Delivery status</h2>${bars(group(10).map(([l,b])=>[l,b.length]),fmt)}<hr style="border:1px solid #edf3ef"><p>Delivered order value</p><b>${rs(sum(d))}</b><button onclick="download()">↓ Export selected orders</button></article></div>`:'<aside>No matching orders. Reset filters to see all orders.</aside>')
+enhance()
 }
+let pair=['Chennai','Coimbatore'],page=0
+function enhance(){
+ if(national||!filtered.length)return
+ const actions=document.createElement('div')
+ actions.className='line tools'
+ actions.innerHTML='<button onclick="compareCities()">Compare cities ⇄</button><button onclick="browse()">Explore orders →</button>'
+ document.querySelector('.filters').after(actions)
+ const panels=document.querySelectorAll('.grid article')
+ for(const [panel,key] of [[1,4],[3,10]]){
+  const box=panels[panel]
+  box.querySelector('h2').insertAdjacentHTML('afterend','<small>Select a bar to '+(sel[key]?'clear':'filter')+'</small>')
+  for(const row of box.querySelectorAll('.row')){
+   const name=row.firstElementChild.textContent
+   const btn=document.createElement('button')
+   btn.className='row breakdown'
+   btn.innerHTML=row.innerHTML
+   btn.setAttribute('aria-pressed',sel[key]===name)
+   btn.onclick=()=>{pick(key,name);window.scrollTo({top:0,behavior:'smooth'})}
+   row.replaceWith(btn)
+  }
+ }
+ for(const cell of panels[2].querySelectorAll('td:first-child')){
+  const city=cell.textContent,btn=document.createElement('button')
+  btn.textContent=city
+  btn.className='city'
+  btn.onclick=()=>{pick(3,city);window.scrollTo(0,0)}
+  cell.replaceChildren(btn)
+ }
+}
+function openPanel(title){
+ $('modal').innerHTML='<div class=line><h2>'+title+'</h2><button onclick="$(\'modal\').close()">Close ×</button></div><div id=bodyPanel></div>'
+ $('modal').showModal()
+}
+function compareCities(){
+ openPanel('Compare cities')
+ $('bodyPanel').innerHTML='<p>Sample orders · Uses all current filters except city.</p><div class=filters id=pair></div><div id=metrics></div>'
+ const names=[...new Set(data.map(r=>r[3]))].sort()
+ if(sel[3])pair=[sel[3],pair.find(c=>c!==sel[3])||names.find(c=>c!==sel[3])]
+ function draw(){
+  $('pair').innerHTML=pair.map((city,i)=>`<label>City ${i+1}<select>${names.map(n=>`<option ${city===n?'selected':''} ${pair[1-i]===n?'disabled':''}>${n}</option>`).join('')}</select></label>`).join('')
+  $('pair').querySelectorAll('select').forEach((s,i)=>s.onchange=()=>{pair[i]=s.value;draw()})
+  const sets=pair.map(city=>data.filter(r=>r[3]===city&&Object.entries(sel).every(([k,v])=>k==='3'||!v||r[k]===v)))
+  $('metrics').innerHTML=[['Order value',sum,rs],['Orders',a=>a.length,fmt],['Average order',a=>sum(a)/a.length,rs],['Delivered share',a=>a.filter(r=>r[10]==='Delivered').length/a.length,pct]].map(([title,measure,format])=>{
+   const values=sets.map(a=>a.length?measure(a):null)
+   return '<section><h3>'+title+'</h3>'+pair.map((city,i)=>`<div class=row><span>${city}</span><div class=track><div class=bar style="background:${i?'#5673cc':'#168355'};width:${100*values[i]/(title==='Delivered share'?1:Math.max(...values,1))}%"></div></div><em>${values[i]===null?'No orders':format(values[i])}</em></div>`).join('')+'</section>'
+  }).join('')
+ }
+ draw()
+}
+function browse(){
+ openPanel('Explore sample orders')
+ $('bodyPanel').innerHTML='<div class=filters><input type=search id=query placeholder="Search ID, city, status…" aria-label="Search orders"><select aria-label="Sort orders" id=sort><option>Newest first</option><option>Highest value</option><option>Lowest value</option></select></div><div id=results></div>'
+ function show(p){
+  page=p
+  const q=$('query').value.trim().toLowerCase()
+  const rows=filtered.filter(r=>r.join(' ').toLowerCase().includes(q)).sort((a,b)=>[b[1].localeCompare(a[1]),b[6]-a[6],a[6]-b[6]][$('sort').selectedIndex])
+  const start=p*10
+  $('results').innerHTML=rows.length?`<div class=line><small>${start+1}–${Math.min(start+10,rows.length)} of ${fmt(rows.length)}</small><div><button id=prev ${p?'':'disabled'}>Previous</button> <button id=next ${start+10>=rows.length?'disabled':''}>Next</button></div></div>`+table(['Order','Date','City','Category','Items','Value','Status'],rows.slice(start,start+10).map(r=>[r[0],r[1],r[3],r[4],r[5],rs(+r[6]),r[10]])):'<p>No matching orders in this selection.</p>'
+  if(rows.length){$('prev').onclick=()=>show(page-1);$('next').onclick=()=>show(page+1)}
+ }
+ $('query').oninput=$('sort').onchange=()=>show(0)
+ show(0)
+ $('query').focus()
+}
+
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[header,...filtered.map(r=>r.join(','))].join('\r\n')],{type:'text/csv'}));a.download='sample-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function finance(){
 let [f,o,s,m]=co,change=r=>(r[2]>r[1]?'+':'')+pct(r[2]/r[1]-1)
@@ -39,7 +106,7 @@ ${cards([0,4,5,7].map(i=>[f[i][0],rs(f[i][2])+' cr',change(f[i])+' vs FY24']))}
 <div class=grid><article><h2>Simulated monthly revenue · ₹ crore</h2><span class=tag>Illustrative only · Apr 2024–Mar 2025</span>${plot(m,true,false)}<small>Reported FY25 operating revenue averages ${rs(f[0][2]/12)} crore per month.</small></article>
 <article><h2>National operations</h2>${o.map(([l,v,u,t])=>`<p>${l} · ${t}<b style="font-size:21px">${u==='of fleet'?pct(v):u==='₹'?rs(v):fmt(v)}</b></p>`).join('')}<small>Source · Business Standard via workbook</small></article></div>
 <article><h2>Tamil Nadu mapped dark stores</h2>${bars(s,fmt)}<small>QuickCommerceMap via workbook · likely 2026. Chennai estimates range from 44 to 59. Zero means none mapped.</small></article>`}
-async function refresh(){try{
+async function refresh(){if($("modal").open)return;try{
 let [csv,c]=window.embedded||await Promise.all(['orders.csv','company.json'].map(async (u,i)=>{let r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error();return i?r.json():r.text()}))
 let lines=csv.trim().split(/\r?\n/);header=lines.shift();data=lines.map(l=>l.split(','));co=c;view(national);$('foot').textContent=window.embedded?'Offline snapshot · 2025 sample orders':'Checks repository files every 5 minutes · Last checked '+new Date().toLocaleTimeString()
 }catch(e){$('foot').textContent='Unable to load updates. Retry by reloading the page.';console.error(e)}}
