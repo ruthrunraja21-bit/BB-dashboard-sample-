@@ -19,7 +19,8 @@
           {
             "name": "month",
             "sourceColumn": "month",
-            "dataType": "string"
+            "dataType": "string",
+            "sortByColumn": "Month number"
           },
           {
             "name": "city",
@@ -65,6 +66,13 @@
             "name": "data_type",
             "sourceColumn": "data_type",
             "dataType": "string"
+          },
+          {
+            "name": "Month number",
+            "dataType": "int64",
+            "type": "calculated",
+            "expression": "MONTH(Orders[order_date])",
+            "isHidden": true
           }
         ],
         "measures": [
@@ -82,6 +90,21 @@
             "name": "Delivered share",
             "expression": "DIVIDE(COUNTROWS(FILTER(Orders,Orders[delivery_status]=\"Delivered\")),[Orders placed])",
             "formatString": "0.0%"
+          },
+          {
+            "name": "Average order INR",
+            "expression": "DIVIDE([Order value INR],[Orders placed])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Items ordered",
+            "expression": "SUM(Orders[quantity])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Delivered minutes",
+            "expression": "CALCULATE(AVERAGE(Orders[delivery_minutes]), KEEPFILTERS(Orders[delivery_status] = \"Delivered\"))",
+            "formatString": "0.0"
           }
         ],
         "partitions": [
@@ -129,6 +152,11 @@
             "name": "FY25 crore",
             "expression": "SUM(Finance[FY25])",
             "formatString": "#,0.0"
+          },
+          {
+            "name": "Annual change",
+            "expression": "DIVIDE([FY25 crore]-[FY24 crore],[FY24 crore])",
+            "formatString": "0.0%;-0.0%;0.0%"
           }
         ],
         "partitions": [
